@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-alien"
+version = "0.1.0"
+description = "Interactive audio frequency analyzer with streaming visualization"
+requires-python = ">=3.11"
+dependencies = [
+    "librosa>=0.10.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "soundfile>=0.12.0",
+    "dash>=2.14.0",
+    "plotly>=5.18.0",
+    "dash-bootstrap-components>=1.5.0",
+    "click>=8.1.0",
+    "pyyaml>=6.0",
+    "rich>=13.0.0",
+    "textual>=0.44.0",
+    "textual-plotext>=0.2.0",
+    "pandas>=2.0.0",
+]
+
+[project.optional-dependencies]
+mic = ["pyaudio>=0.2.13"]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21"]
+
+[project.scripts]
+audio-alien = "audio_alien.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["audio_alien*"]

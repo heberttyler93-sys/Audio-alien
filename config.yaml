@@ -1,0 +1,29 @@
+# Audio-alien default configuration
+# All values can be overridden via CLI flags or environment variables
+
+audio:
+  sample_rate: 22050       # Target sample rate (Hz). Set to null to preserve original.
+  chunk_size: 4096         # Samples per streaming chunk
+
+analysis:
+  n_fft: 2048              # FFT window size (samples)
+  hop_length: 512          # STFT hop length (samples)
+  n_mels: 128              # Number of Mel filter banks
+  n_mfcc: 20               # Number of MFCC coefficients
+  fmin: 20.0               # Minimum frequency (Hz)
+  fmax: null               # Maximum frequency (Hz, null = sr/2)
+
+streaming:
+  rolling_window: 200      # Number of frames to keep in rolling spectrogram display
+  update_interval_ms: 100  # Dash polling interval (milliseconds)
+  worker_threads: 4        # Parallel worker threads for chunk processing
+
+server:
+  host: "127.0.0.1"        # Override to 0.0.0.0 in cloud environments
+  port: 8050
+  debug: false
+  upload_max_mb: 200       # Max upload size (MB) for web upload mode
+
+export:
+  default_format: "json"   # json | csv | npz | all
+  output_dir: "./exports"

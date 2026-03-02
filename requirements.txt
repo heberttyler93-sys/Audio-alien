@@ -1,0 +1,15 @@
+librosa>=0.10.0
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.0
+dash>=2.14.0
+plotly>=5.18.0
+dash-bootstrap-components>=1.5.0
+click>=8.1.0
+pyyaml>=6.0
+rich>=13.0.0
+textual>=0.44.0
+textual-plotext>=0.2.0
+pandas>=2.0.0
+# Optional: uncomment for real-time microphone input (local only)
+# pyaudio>=0.2.13
